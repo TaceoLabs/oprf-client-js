@@ -1,4 +1,5 @@
 import type { AffinePoint } from '@noble/curves/abstract/curve.js';
+import { invertCt } from '@noble/curves/abstract/modular.js';
 import { encodeToCurve } from './encodeToCurve.js';
 import { Fr, babyjubjub, randomScalar } from './babyjubjub.js';
 import { bn254 } from '@taceo/poseidon2';
@@ -22,7 +23,7 @@ export function randomBlindingFactor(): BlindingFactor {
 export function prepareBlindingFactor(
   beta: BlindingFactor
 ): PreparedBlindingFactor {
-  return Fr.inv(beta);
+  return invertCt(beta, Fr.ORDER);
 }
 
 /**

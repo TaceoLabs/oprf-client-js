@@ -101,10 +101,10 @@ export function dlogEqualityProof(
   const B = babyjubjub.Point.fromAffine(b);
   const xNorm = Fr.create(x);
   const k = randomScalar();
-  const R1 = G.multiplyUnsafe(k);
-  const R2 = B.multiplyUnsafe(k);
-  const A = G.multiplyUnsafe(xNorm);
-  const C = B.multiplyUnsafe(xNorm);
+  const R1 = G.multiply(k);
+  const R2 = B.multiply(k);
+  const A = G.multiply(xNorm);
+  const C = B.multiply(xNorm);
   const D = G;
   const e = challengeHash(
     A.toAffine(),
