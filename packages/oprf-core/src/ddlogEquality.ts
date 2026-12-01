@@ -72,6 +72,8 @@ function fromLeBytesModOrder(bytes: Uint8Array): bigint {
 
 /**
  * Partial commitments for one party: C = B*x_share, d1=G*d, e1=G*e, d2=B*d, e2=B*e.
+ *
+ * @throws RangeError if xShare is zero mod r (constant-time multiplication rejects zero scalars)
  */
 export function partialCommitments(
   b: AffinePoint<bigint>,
