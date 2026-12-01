@@ -91,8 +91,9 @@ const G = babyjubjub.Point.fromAffine(BABYJUBJUB_SUBGROUP_GENERATOR_AFFINE);
  * D is the generator G. Caller supplies B and secret x; A = G·x, C = B·x.
  *
  * @param b - Base point B (affine or Point)
- * @param x - Secret scalar (should be in [0, r))
+ * @param x - Secret scalar, must be non-zero mod r
  * @returns Proof { e, s } verifiable with (A, B, C, D) where A = G·x, C = B·x, D = G
+ * @throws RangeError if x is zero mod r (constant-time multiplication rejects zero scalars)
  */
 export function dlogEqualityProof(
   b: AffinePoint<bigint>,
