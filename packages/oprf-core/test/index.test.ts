@@ -24,4 +24,10 @@ describe('encodeToCurve', () => {
       point.assertValidity();
     }
   });
+
+  it('maps many inputs to valid points (exercises the constant-time sqrt)', () => {
+    for (let i = 0n; i < 300n; i++) {
+      encodeToCurve(i * 7919n + 3n).assertValidity();
+    }
+  });
 });

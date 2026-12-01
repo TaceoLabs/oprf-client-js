@@ -84,11 +84,11 @@ export function partialCommitments(
   const xNorm = Fr.create(xShare);
   const dShare = randomScalar();
   const eShare = randomScalar();
-  const d1 = G.multiplyUnsafe(dShare).toAffine();
-  const e1 = G.multiplyUnsafe(eShare).toAffine();
-  const d2 = B.multiplyUnsafe(dShare).toAffine();
-  const e2 = B.multiplyUnsafe(eShare).toAffine();
-  const cShare = B.multiplyUnsafe(xNorm).toAffine();
+  const d1 = G.multiply(dShare).toAffine();
+  const e1 = G.multiply(eShare).toAffine();
+  const d2 = B.multiply(dShare).toAffine();
+  const e2 = B.multiply(eShare).toAffine();
+  const cShare = B.multiply(xNorm).toAffine();
   const session: DLogEqualitySession = {
     d: dShare,
     e: eShare,

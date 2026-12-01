@@ -3,7 +3,6 @@
  * Based on [mappings.rs](https://github.com/TaceoLabs/...) and [RFC9380](https://www.rfc-editor.org/rfc/rfc9380.html).
  */
 
-import { FpLegendre } from '@noble/curves/abstract/modular.js';
 import { bn254_Fr } from '@noble/curves/bn254.js';
 import { babyjubjub } from '@noble/curves/misc.js';
 import { bn254 } from '@taceo/poseidon2';
@@ -41,14 +40,45 @@ function getHashToFieldDs(): bigint {
   return cachedDs;
 }
 
-function select<T>(lhs: T, rhs: T, choice: boolean): T {
-  return choice ? lhs : rhs;
+/** Branch-free select: `lhs` if `choice`, else `rhs`. */
+function select(lhs: bigint, rhs: bigint, choice: boolean): bigint {
+  return rhs ^ ((lhs ^ rhs) & -BigInt(choice));
 }
 
-/** True iff x is a square (Legendre symbol 0 or 1). */
+const HALF_ORDER = (ORDER - ONE) / 2n;
+
+/** True iff x is a square (Legendre symbol 0 or 1), via a fixed-exponent pow. */
 function isSquare(x: bigint): boolean {
-  const v = FpLegendre(Fp, x);
-  return v === 0 || v === 1;
+  const v = Fp.pow(x, HALF_ORDER);
+  return (Number(Fp.is0(v)) | Number(Fp.eql(v, ONE))) === 1;
+}
+
+// Constant-time Tonelli-Shanks (RFC 9380 Appendix I.4). Z is a non-square.
+let C1 = 0;
+let C2 = ORDER - ONE;
+while ((C2 & ONE) === ZERO) {
+  C2 >>= ONE;
+  C1++;
+}
+const C3 = (C2 - ONE) / 2n;
+const C5 = Fp.pow(Z, C2);
+
+/** Square root of a square x with control flow independent of x. */
+function sqrtCt(x: bigint): bigint {
+  let z = Fp.pow(x, C3);
+  let t = Fp.mul(Fp.sqr(z), x);
+  z = Fp.mul(z, x);
+  let b = t;
+  let c = C5;
+  for (let i = C1; i >= 2; i--) {
+    for (let j = 1; j <= i - 2; j++) b = Fp.sqr(b);
+    const e = Fp.eql(b, ONE);
+    z = select(z, Fp.mul(z, c), e);
+    c = Fp.sqr(c);
+    t = select(t, Fp.mul(t, c), e);
+    b = t;
+  }
+  return z;
 }
 
 /** Inverse mod p, or 0 if x === 0. */
@@ -99,9 +129,8 @@ function mapToCurveElligator2(input: bigint): [bigint, bigint] {
   const x = select(x1, x2, e2);
   const y2 = select(gx1, gx2, e2);
 
-  const yRaw = Fp.sqrt(y2);
-  if (yRaw === undefined) throw new Error('y2 should be a square');
-  const y = yRaw;
+  const y = sqrtCt(y2);
+  if (!Fp.eql(Fp.sqr(y), y2)) throw new Error('y2 should be a square');
 
   const e3 = sgn0(y);
   const yFinal = select(Fp.neg(y), y, e2 != e3);
