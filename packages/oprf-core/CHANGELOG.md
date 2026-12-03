@@ -1,5 +1,11 @@
 # @taceo/oprf-core
 
+## 0.4.2
+
+### Patch Changes
+
+- 23a3893: Use constant-time inversion of the blinding factor, a constant-time square root in encode-to-curve, and constant-time scalar multiplication in the proof helpers.
+
 ## 0.4.1
 
 ### Patch Changes
