@@ -1,5 +1,12 @@
 # @taceo/oprf-client
 
+## 0.9.2
+
+### Patch Changes
+
+- Updated dependencies [23a3893]
+  - @taceo/oprf-core@0.4.2
+
 ## 0.9.1
 
 ### Patch Changes
