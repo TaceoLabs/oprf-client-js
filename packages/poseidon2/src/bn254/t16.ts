@@ -5,7 +5,7 @@ import {
 } from '../perm.js';
 import { getParamsT16 } from './params.js';
 
-const params = getParamsT16(bn254_Fr);
+const params = /* @__PURE__ */ getParamsT16(bn254_Fr);
 
 /** Poseidon2 permutation for state size t=16 over BN254. Returns new state. */
 export function permutation(state: readonly bigint[]): bigint[] {

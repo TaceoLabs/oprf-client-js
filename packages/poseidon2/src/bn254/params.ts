@@ -1,7 +1,7 @@
 /**
  * BN254 Poseidon2 parameters (round constants and MDS diagonal).
- * Constants are extracted from the Rust taceo-poseidon2 crate via scripts/extract-params-from-rust.mjs.
- * Do not copy constants by hand; run the script after any Rust param changes.
+ * Constants are extracted from the Rust taceo-poseidon2 crate.
+ * Do not edit by hand; keep them in sync with the crate.
  */
 
 import type { IField } from '@noble/curves/abstract/modular.js';
