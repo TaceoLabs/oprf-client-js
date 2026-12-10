@@ -1,7 +1,7 @@
 {
   "name": "@taceo/poseidon2",
   "version": "0.2.1",
-  "description": "Poseidon2 hash function over the BN254 scalar field (state sizes t=2,3,4,8,12,16)",
+  "description": "Poseidon2 permutations over the BN254 and BLS12-381 scalar fields",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -10,6 +10,7 @@
   },
   "keywords": [
     "poseidon2",
+    "bls12-381",
     "bn254",
     "hash",
     "zk",
