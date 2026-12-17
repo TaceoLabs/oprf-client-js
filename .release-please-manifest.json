@@ -1,0 +1,5 @@
+{
+  "packages/poseidon2": "0.2.1",
+  "packages/oprf-core": "0.4.2",
+  "packages/oprf-client": "0.9.2"
+}
