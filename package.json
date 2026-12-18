@@ -7,12 +7,9 @@
     "test": "pnpm -r run test",
     "lint": "pnpm -r run lint",
     "format": "prettier --write .",
-    "dev": "pnpm -r run dev",
-    "version": "changeset version",
-    "release": "pnpm build && changeset publish"
+    "dev": "pnpm -r run dev"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",

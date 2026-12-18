@@ -1,0 +1,39 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "10e325e4dd9cbb7d33059541ef3a81e2e020285e",
+  "include-component-in-tag": true,
+  "include-v-in-tag": false,
+  "tag-separator": "@",
+  "bump-minor-pre-major": true,
+  "changelog-sections": [
+    { "type": "feat", "section": "⛰️ Features" },
+    { "type": "fix", "section": "🐛 Bug Fixes" },
+    { "type": "refactor", "section": "🚜 Refactor" },
+    { "type": "build", "section": "🏗️ Build" },
+    { "type": "docs", "section": "📚 Documentation" },
+    { "type": "perf", "section": "⚡ Performance" },
+    { "type": "style", "section": "🎨 Styling" },
+    { "type": "test", "section": "🧪 Testing" },
+    { "type": "revert", "section": "◀️ Revert" },
+    { "type": "chore", "section": "Miscellaneous", "hidden": true },
+    { "type": "ci", "section": "Continuous Integration", "hidden": true }
+  ],
+  "plugins": [{ "type": "node-workspace" }],
+  "packages": {
+    "packages/poseidon2": {
+      "release-type": "node",
+      "component": "@taceo/poseidon2",
+      "package-name": "@taceo/poseidon2"
+    },
+    "packages/oprf-core": {
+      "release-type": "node",
+      "component": "@taceo/oprf-core",
+      "package-name": "@taceo/oprf-core"
+    },
+    "packages/oprf-client": {
+      "release-type": "node",
+      "component": "@taceo/oprf-client",
+      "package-name": "@taceo/oprf-client"
+    }
+  }
+}
