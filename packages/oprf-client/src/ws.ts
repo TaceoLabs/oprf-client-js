@@ -41,7 +41,8 @@ export class WebSocketSession {
       try {
         const connectUrl = new URL(url);
         connectUrl.searchParams.set('request_id', requestId);
-        ws = new WebSocket(connectUrl);
+        // React Native's WebSocket only accepts a string URL
+        ws = new WebSocket(connectUrl.toString());
       } catch (err) {
         reject(
           new NodeError('WsError', {
