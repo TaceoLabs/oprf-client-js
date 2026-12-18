@@ -161,12 +161,12 @@ describe('initSessions', () => {
   });
 
   it('sends request_id as query parameter', async () => {
-    const urls: string[] = [];
+    const urls: unknown[] = [];
     class FakeWebSocket {
       static readonly OPEN = 1;
       onerror: ((e: Event) => void) | null = null;
-      constructor(url: string | URL) {
-        urls.push(String(url));
+      constructor(url: unknown) {
+        urls.push(url);
         queueMicrotask(() => this.onerror?.(new Event('error')));
       }
     }
